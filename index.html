@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#020617">
+  <title>STARFALL - Space Survival</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">✦ STARFALL</div>
+    <div class="player-mini">
+      <span>COMMANDER</span>
+      <strong id="headerPlayer">ROOKIE</strong>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <div class="hero-tag">GALACTIC DEFENSE INITIATIVE</div>
+        <div class="hero-logo">✦ STARFALL ✦</div>
+        <p class="hero-subtitle">SPACE SURVIVAL</p>
+        <p class="hero-description">
+          Survive the galaxy. Defeat your enemies.
+          Become the ultimate space commander.
+        </p>
+        <div class="hero-ship">🚀</div>
+        <button id="playButton" class="primary-btn">▶ LAUNCH MISSION</button>
+        <button id="instructionsButton" class="secondary-btn">HOW TO PLAY</button>
+      </div>
+
+      <div class="section-heading">MISSION CONTROL</div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>BEST SCORE</span>
+          <strong id="bestScore">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>TOTAL GAMES</span>
+          <strong id="totalGames">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>ENEMIES DESTROYED</span>
+          <strong id="totalKills">0</strong>
+        </div>
+      </div>
+
+      <div class="section-heading">MISSION DIFFICULTY</div>
+
+      <div class="difficulty-options">
+        <button class="difficulty-btn" data-difficulty="easy">EASY</button>
+        <button class="difficulty-btn selected" data-difficulty="normal">NORMAL</button>
+        <button class="difficulty-btn" data-difficulty="hard">HARD</button>
+      </div>
+
+      <p id="difficultyDescription" class="difficulty-description">
+        Balanced enemies and progressive challenge.
+      </p>
+
+      <div class="section-heading">MISSION BRIEFING</div>
+
+      <div class="briefing">
+        <p>🚀 Pilot your fighter through dangerous enemy territory.</p>
+        <p>⚡ Destroy enemy spacecraft to earn points.</p>
+        <p>💎 Collect power-ups and survive as long as possible.</p>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="gameScreen" class="screen game-screen">
+      <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="gameDifficulty" class="game-difficulty">NORMAL</div>
+
+        <button id="pauseButton">Ⅱ PAUSE</button>
+
+        <div id="pauseMenu" class="game-overlay">
+          <div class="overlay-card">
+            <h2>MISSION PAUSED</h2>
+            <p>Your mission is temporarily on hold.</p>
+            <button id="resumeButton" class="primary-btn">▶ RESUME</button>
+            <button id="restartButton" class="secondary-btn">↻ RESTART</button>
+            <button id="menuButton" class="secondary-btn">⌂ MAIN MENU</button>
+          </div>
+        </div>
+
+        <div id="gameOverMenu" class="game-overlay">
+          <div class="overlay-card">
+            <h2 class="game-over-title">MISSION OVER</h2>
+            <p>Final Score</p>
+            <div id="finalScore">0</div>
+            <p id="gameOverMessage">Your mission has ended.</p>
+            <button id="playAgainButton" class="primary-btn">↻ PLAY AGAIN</button>
+            <button id="gameOverHomeButton" class="secondary-btn">⌂ MAIN MENU</button>
+          </div>
+        </div>
+
+        <div id="controls">
+          <div class="control-row">
+            <button data-key="arrowup">▲</button>
+          </div>
+
+          <div class="control-row">
+            <button data-key="arrowleft">◀</button>
+            <button data-key="arrowdown">▼</button>
+            <button data-key="arrowright">▶</button>
+          </div>
+
+          <div class="control-row action-controls">
+            <button id="fireButton">FIRE</button>
+            <button id="shieldButton">🛡 SHIELD</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profileScreen" class="screen">
+      <div class="page-title">PLAYER PROFILE</div>
+
+      <div class="profile-card">
+        <div class="avatar">🚀</div>
+        <h2 id="profileName">ROOKIE</h2>
+        <p>SPACE COMMANDER</p>
+
+        <label for="playerNameInput">COMMANDER NAME</label>
+        <input id="playerNameInput" maxlength="18" placeholder="Enter your name">
+
+        <button id="saveProfileButton" class="primary-btn">SAVE PROFILE</button>
+      </div>
+
+      <div class="section-heading">CAREER STATISTICS</div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>BEST SCORE</span>
+          <strong id="profileBest">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>GAMES PLAYED</span>
+          <strong id="profileGames">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>TOTAL KILLS</span>
+          <strong id="profileKills">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>ACHIEVEMENTS</span>
+          <strong id="profileAchievements">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="leaderboardScreen" class="screen">
+      <div class="page-title">HALL OF FAME</div>
+      <p class="page-description">Your top 10 recorded missions.</p>
+      <div id="leaderboardList" class="leaderboard-list"></div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievementsScreen" class="screen">
+      <div class="page-title">ACHIEVEMENTS</div>
+      <p class="page-description">Complete missions to unlock rewards.</p>
+      <div id="achievementList" class="achievement-list"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settingsScreen" class="screen">
+      <div class="page-title">GAME SETTINGS</div>
+
+      <div class="settings-card">
+        <div class="setting-row">
+          <div>
+            <strong>Sound Effects</strong>
+            <p>Game audio and sound effects</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="soundToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Vibration</strong>
+            <p>Mobile gameplay feedback</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="vibrationToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <strong>Show FPS</strong>
+            <p>Display performance information</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="fpsToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="section-heading">ABOUT THE GAME</div>
+
+      <div class="briefing">
+        <h3>✦ STARFALL</h3>
+        <p>Version 2.2 — Space Survival</p>
+        <p>Developed as an independent gaming project.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- INSTRUCTIONS -->
+  <div id="instructions" class="game-overlay">
+    <div class="overlay-card instructions-card">
+      <h2>MISSION GUIDE</h2>
+      <p>▲ Move your spaceship using directional controls.</p>
+      <p>🚀 FIRE to destroy enemy spacecraft.</p>
+      <p>🛡 SHIELD protects you from collisions.</p>
+      <p>💎 Collect health, score and shield power-ups.</p>
+      <p>⌨ Keyboard: Arrow keys or WASD, Space to fire, Shift for shield.</p>
+      <button id="backButton" class="primary-btn">BACK TO BASE</button>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav id="bottomNav">
+    <button class="nav-btn active" data-screen="homeScreen">
+      <span>⌂</span>HOME
+    </button>
+    <button class="nav-btn" data-screen="profileScreen">
+      <span>♙</span>PROFILE
+    </button>
+    <button class="nav-btn" data-screen="leaderboardScreen">
+      <span>🏆</span>SCORES
+    </button>
+    <button class="nav-btn" data-screen="achievementsScreen">
+      <span>✧</span>AWARDS
+    </button>
+    <button class="nav-btn" data-screen="settingsScreen">
+      <span>⚙</span>SETTINGS
+    </button>
+  </nav>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
