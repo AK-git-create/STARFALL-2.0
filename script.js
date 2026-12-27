@@ -1736,3 +1736,7 @@ updateProfile();
 updateAchievements();
 
 gameLoop();
+
+document.getElementById("enterGame").addEventListener("click", () => {
+    document.getElementById("logoScreen").style.display = "none";
+});
