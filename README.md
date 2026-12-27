@@ -1,5 +1,3 @@
-
-
 ✦ STARFALL – Space Survival 🚀
 
 Your Mission. Your Galaxy. Your Survival.
